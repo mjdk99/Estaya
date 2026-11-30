@@ -1,10 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import InquiryForm from "../components/InquiryForm.astro";
+import { contactEmail } from "../config/features";
 import { forms, routes } from "../config/site";
 
 const meta = routes[6];
 const form = forms.contact;
+const email = contactEmail();
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -13,6 +15,7 @@ const form = forms.contact;
       <h1>Contact Estaya.</h1>
       <div class="rule" aria-hidden="true"></div>
       <p>Send us a question or tell us how you’d like to work together. If you’re offering medical supplies or requesting them on behalf of a nonprofit, use the relevant form so we can review the details.</p>
+      {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
       <p><a href="/give-supplies/">Give Supplies</a> · <a href="/for-nonprofits/">For Nonprofits</a></p>
     </div>
   </section>

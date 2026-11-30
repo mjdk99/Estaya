@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import { contactEmail } from "../config/features";
 import { routes } from "../config/site";
 
 const meta = routes[7];
+const email = contactEmail();
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -15,7 +17,10 @@ const meta = routes[7];
       <p>Please avoid sending patient information, payment details, or sensitive personal records.</p>
       <p>Estaya keeps an inquiry for as long as it is needed to review the request and follow up. After that, we delete it. You can ask us to delete an inquiry sooner through the Contact page.</p>
       <p>This website does not use marketing analytics or advertising cookies. Privacy questions go through the Contact page.</p>
-      <p><a href="/contact/">Contact Estaya</a></p>
+      <p>
+        <a href="/contact/">Contact Estaya</a>
+        {email && <> · <a href={`mailto:${email}`}>{email}</a></>}
+      </p>
     </div>
   </section>
 </Base>

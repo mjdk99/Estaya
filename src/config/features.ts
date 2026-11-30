@@ -42,9 +42,11 @@ export function intakeOpen(kind: IntakeKind): boolean {
   return import.meta.env[intakeFlags[kind]] === "true" && firebaseConfigured() && appCheckReady();
 }
 
+const publicContactEmail = "contact@estaya.ngo";
+
 export function contactEmail(): string | null {
-  const value = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() ?? "";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return null;
+  const configured = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+  const value = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configured) ? configured : publicContactEmail;
   return value;
 }
 
