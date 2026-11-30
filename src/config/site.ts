@@ -21,7 +21,7 @@ export const routes = [
   },
   {
     path: "/give-supplies/",
-    title: "Give Medical Supplies | Estaya",
+    title: "Donate Medical Supplies | Estaya",
     description: "Hospitals, clinics, manufacturers, and distributors can tell Estaya about surplus medical supplies or equipment.",
   },
   {
@@ -49,7 +49,7 @@ export const routes = [
 export const primaryNav = [
   { href: "/about/", label: "About" },
   { href: "/how-it-works/", label: "How It Works" },
-  { href: "/give-supplies/", label: "Give Supplies" },
+  { href: "/give-supplies/", label: "Donate Medical Supplies" },
   { href: "/for-nonprofits/", label: "For Nonprofits" },
   { href: "/support/", label: "Support Estaya" },
 ] as const;
