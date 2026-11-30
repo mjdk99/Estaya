@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import InquiryForm from "../components/InquiryForm.astro";
-import { forms, routes } from "../config/site";
+import { routes } from "../config/site";
 
 const meta = routes[4];
-const form = forms.partner_inquiry;
+const partnerFormUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLScqUuviMPT6PTyO_b1872bGP8dmHYdoLPOnXsZ07nrGdU8p_A/viewform";
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -34,13 +34,14 @@ const form = forms.partner_inquiry;
       </div>
     </div>
   </section>
-  <InquiryForm
-    kind="partner_inquiry"
-    id={form.id}
-    heading={form.heading}
-    button={form.button}
-    success={form.success}
-    fields={form.fields}
-    unavailable="Estaya is not receiving partner inquiries through this form yet."
-  />
+  <section class="section" id="inquire">
+    <div class="wrap">
+      <h2>Share your organization’s needs</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Tell us what your organization needs and where the supplies would be used.</p>
+      <p>
+        <a class="btn btn-teal" href={partnerFormUrl} target="_blank" rel="noopener noreferrer">Tell us what you need</a>
+      </p>
+    </div>
+  </section>
 </Base>
