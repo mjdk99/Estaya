@@ -5,49 +5,51 @@ import { needParagraphs, routes, site, values } from "../config/site";
 const meta = routes[1];
 ---
 
-<Base title={meta.title} description={meta.description}>
+<Base title={meta.title} description={meta.description} pageId="about">
   <section class="section intro">
     <div class="wrap prose">
-      <h1>About Estaya.</h1>
+      <h1 data-cms="about-title" data-cms-page="about" data-cms-label="Page heading">About Estaya.</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p>Estaya is a Minnesota nonprofit building a medical supply recovery program. We’re developing a central place to collect, assess and match surplus medical products with organizations that can use them.</p>
+      <p data-cms="about-intro" data-cms-page="about" data-cms-label="Intro">Estaya is a Minnesota nonprofit building a medical supply recovery program. We’re developing a central place to collect, assess and match surplus medical products with organizations that can use them.</p>
     </div>
   </section>
 
   <section class="section section-stone">
     <div class="wrap prose">
-      <h2>The name</h2>
-      <p><strong>Estel</strong> — a word for hope, trust, and enduring faith.</p>
-      <p><strong>Asya</strong> — from a linguistic root associated with helping, easing, assisting, and supporting.</p>
-      <p>Estaya is a constructed blend of Estel and Asya: hope expressed through support and help.</p>
+      <h2 data-cms="name-title" data-cms-page="about" data-cms-label="The name heading">The name</h2>
+      <p><strong data-cms="name-estel" data-cms-page="about" data-cms-label="Estel">Estel</strong><span data-cms="name-estel-meaning" data-cms-page="about" data-cms-label="Meaning of Estel"> — a word for hope, trust, and enduring faith.</span></p>
+      <p><strong data-cms="name-asya" data-cms-page="about" data-cms-label="Asya">Asya</strong><span data-cms="name-asya-meaning" data-cms-page="about" data-cms-label="Meaning of Asya"> — from a linguistic root associated with helping, easing, assisting, and supporting.</span></p>
+      <p data-cms="name-blend" data-cms-page="about" data-cms-label="How the name fits">Estaya is a constructed blend of Estel and Asya: hope expressed through support and help.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap prose">
-      <h2>Mission</h2>
-      <p>{site.mission}</p>
-      <h2>Vision</h2>
-      <p>{site.vision}</p>
+      <h2 data-cms="mission-title" data-cms-page="about" data-cms-label="Mission heading">Mission</h2>
+      <p data-cms="mission-text" data-cms-page="about" data-cms-label="Mission">{site.mission}</p>
+      <h2 data-cms="vision-title" data-cms-page="about" data-cms-label="Vision heading">Vision</h2>
+      <p data-cms="vision-text" data-cms-page="about" data-cms-label="Vision">{site.vision}</p>
     </div>
   </section>
 
   <section class="section section-stone">
     <div class="wrap prose">
-      <h2>The need and Estaya’s response</h2>
-      {needParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <h2 data-cms="response-title" data-cms-page="about" data-cms-label="Need and response heading">The need and Estaya’s response</h2>
+      {needParagraphs.map((paragraph, index) => (
+        <p data-cms={`need-${index}`} data-cms-page="about" data-cms-label={`Need paragraph ${index + 1}`}>{paragraph}</p>
+      ))}
       <p><a class="text-link" href="/how-it-works/">See how it works</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>Values</h2>
+      <h2 data-cms="values-title" data-cms-page="about" data-cms-label="Values heading">Values</h2>
       <div class="values">
-        {values.map(([name, copy]) => (
+        {values.map(([name, copy], index) => (
           <article class="value">
-            <h3>{name}</h3>
-            <p>{copy}</p>
+            <h3 data-cms={`value-${index}-name`} data-cms-page="about" data-cms-label={`Value ${index + 1} name`}>{name}</h3>
+            <p data-cms={`value-${index}-text`} data-cms-page="about" data-cms-label={`Value ${index + 1} text`}>{copy}</p>
           </article>
         ))}
       </div>

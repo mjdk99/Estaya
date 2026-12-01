@@ -1,0 +1,1 @@
+import{c as e,s as t}from"./index.esm.CHLrLIAh.js";var n=Object.defineProperty,r=((e,t)=>{let r={};for(var i in e)n(r,i,{get:e[i],enumerable:!0});return t||n(r,Symbol.toStringTag,{value:`Module`}),r})({initializeApp:()=>t});e(`firebase`,`13.4.0`,`app`);export{r as t};

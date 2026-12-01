@@ -10,9 +10,20 @@ interface Props {
   success: string;
   fields: FormField[];
   unavailable: string;
+  cmsPage?: string;
+  headingField?: string;
+  headingLabel?: string;
+  unavailableField?: string;
+  unavailableLabel?: string;
 }
 
-const { kind, id, heading, button, success, fields, unavailable } = Astro.props;
+const { kind, id, heading, button, success, fields, unavailable, cmsPage, headingField, headingLabel, unavailableField, unavailableLabel } = Astro.props;
+const headingAttrs = headingField && cmsPage
+  ? { "data-cms": headingField, "data-cms-page": cmsPage, "data-cms-label": headingLabel ?? heading }
+  : {};
+const noticeAttrs = unavailableField && cmsPage
+  ? { "data-cms": unavailableField, "data-cms-page": cmsPage, "data-cms-label": unavailableLabel ?? "Notice" }
+  : {};
 const open = intakeOpen(kind);
 const email = contactEmail();
 const contactReady = intakeOpen("contact");
@@ -20,7 +31,7 @@ const contactReady = intakeOpen("contact");
 
 <section class="section" id={id}>
   <div class="wrap">
-    <h2>{heading}</h2>
+    <h2 {...headingAttrs}>{heading}</h2>
     <div class="rule" aria-hidden="true"></div>
     {open ? (
       <form class="form-block" data-inquiry-form data-kind={kind} data-success={success} data-email={email ?? undefined} novalidate>
@@ -93,7 +104,7 @@ const contactReady = intakeOpen("contact");
       </form>
     ) : (
       <div class="notice">
-        <p>{unavailable}</p>
+        <p {...noticeAttrs}>{unavailable}</p>
         {kind !== "contact" && contactReady && <p><a href="/contact/">Contact Estaya</a></p>}
         {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
       </div>

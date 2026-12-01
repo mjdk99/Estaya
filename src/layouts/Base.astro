@@ -16,14 +16,17 @@ interface Props {
   description: string;
   organization?: boolean;
   preloadHero?: boolean;
+  pageId?: string;
+  noindex?: boolean;
 }
 
-const { title, description, organization = false, preloadHero = false } = Astro.props;
+const { title, description, organization = false, preloadHero = false, pageId, noindex = false } = Astro.props;
 const origin = siteUrl();
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = origin ? new URL(path, `${origin}/`).href : undefined;
 const image = origin ? new URL("/og.png", `${origin}/`).href : "/og.png";
 const index = indexingEnabled();
+const hideFromSearch = noindex || !index;
 const organizationData = organization
   ? {
       "@context": "https://schema.org",
@@ -43,7 +46,7 @@ const organizationData = organization
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {index ? null : <meta name="robots" content="noindex, nofollow" />}
+    {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -58,12 +61,17 @@ const organizationData = organization
     )}
     {organizationData && <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationData)} />}
   </head>
-  <body>
+  <body data-page={pageId}>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    {pageId && (
+      <script>
+        import "../scripts/content.ts";
+      </script>
+    )}
   </body>
 </html>

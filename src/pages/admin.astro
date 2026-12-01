@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Edit the site | Estaya" description="Edit the headings, text, and pictures already on the Estaya site." noindex>
+  <section class="section intro">
+    <div class="wrap admin">
+      <h1>Edit the site</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Change the headings, text, and pictures already on the site. Publish updates the live page. This does not add pages, reorder sections, or open the forms.</p>
+      <div id="admin-gate" class="admin-gate"></div>
+      <div id="admin-app" hidden>
+        <p class="admin-user" id="admin-user"></p>
+        <div class="admin-pages" id="admin-pages" role="navigation" aria-label="Pages"></div>
+        <p><a id="admin-view" href="/">View this page</a></p>
+        <form id="admin-form" autocomplete="off">
+          <div id="admin-fields"></div>
+          <p class="form-status" id="admin-status" role="status"></p>
+          <button class="btn btn-teal" id="admin-publish" type="submit">Publish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import "../scripts/admin.ts";
+</script>

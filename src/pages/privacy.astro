@@ -7,16 +7,16 @@ const meta = routes[7];
 const email = contactEmail();
 ---
 
-<Base title={meta.title} description={meta.description}>
+<Base title={meta.title} description={meta.description} pageId="privacy">
   <section class="section intro">
     <div class="wrap prose">
-      <h1>Privacy</h1>
+      <h1 data-cms="privacy-title" data-cms-page="privacy" data-cms-label="Page heading">Privacy</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p>Effective November 29, 2026.</p>
-      <p>When you submit a form, Estaya receives the contact details and information you provide so we can respond, assess potential donations or partnerships, and coordinate next steps. Our hosting, form processing and security services, including Firebase Hosting, Cloud Functions, and Cloud Firestore, help us operate the website. Authorized staff can access inquiries for this work.</p>
-      <p>Please avoid sending patient information, payment details, or sensitive personal records.</p>
-      <p>Estaya keeps an inquiry for as long as it is needed to review the request and follow up. After that, we delete it. You can ask us to delete an inquiry sooner through the Contact page.</p>
-      <p>This website does not use marketing analytics or advertising cookies. Privacy questions go through the Contact page.</p>
+      <p data-cms="privacy-effective" data-cms-page="privacy" data-cms-label="Effective date">Effective November 29, 2026.</p>
+      <p data-cms="privacy-collect" data-cms-page="privacy" data-cms-label="What we receive">When you submit a form, Estaya receives the contact details and information you provide so we can respond, assess potential donations or partnerships, and coordinate next steps. Our hosting, form processing and security services, including Firebase Hosting, Cloud Functions, and Cloud Firestore, help us operate the website. Authorized staff can access inquiries for this work.</p>
+      <p data-cms="privacy-avoid" data-cms-page="privacy" data-cms-label="What not to send">Please avoid sending patient information, payment details, or sensitive personal records.</p>
+      <p data-cms="privacy-keep" data-cms-page="privacy" data-cms-label="How long we keep it">Estaya keeps an inquiry for as long as it is needed to review the request and follow up. After that, we delete it. You can ask us to delete an inquiry sooner through the Contact page.</p>
+      <p data-cms="privacy-cookies" data-cms-page="privacy" data-cms-label="Cookies and analytics">This website does not use marketing analytics or advertising cookies. Privacy questions go through the Contact page.</p>
       <p>
         <a href="/contact/">Contact Estaya</a>
         {email && <> · <a href={`mailto:${email}`}>{email}</a></>}

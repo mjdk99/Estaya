@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Same owner account as firestore.rules.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "mjdk98@gmail.com";
+    }
+
+    function knownPage(pageId) {
+      return pageId.matches('^(home|about|how-it-works|give-supplies|for-nonprofits|support|contact|privacy|site)$');
+    }
+
+    match /page-images/{pageId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && knownPage(pageId)
+        && fileName.matches('^[a-z0-9.-]{1,80}$')
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif)');
+      allow delete: if isAdmin() && knownPage(pageId);
+    }
+  }
+}

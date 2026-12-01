@@ -14,8 +14,8 @@ const year = 2026;
       ) : (
         <a class="footer-mark" href="/">ESTAYA</a>
       )}
-      <p class="footer-tag">{site.tagline}</p>
-      <p>{site.description}</p>
+      <p class="footer-tag" data-cms="footer-tagline" data-cms-page="site" data-cms-label="Footer tagline">{site.tagline}</p>
+      <p data-cms="footer-description" data-cms-page="site" data-cms-label="Footer description">{site.description}</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}

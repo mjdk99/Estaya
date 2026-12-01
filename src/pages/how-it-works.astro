@@ -5,18 +5,18 @@ import { routes, steps } from "../config/site";
 const meta = routes[2];
 ---
 
-<Base title={meta.title} description={meta.description}>
+<Base title={meta.title} description={meta.description} pageId="how-it-works">
   <section class="section intro">
     <div class="wrap">
-      <h1>From surplus to supplies partners can use.</h1>
+      <h1 data-cms="how-title" data-cms-page="how-it-works" data-cms-label="Page heading">From surplus to supplies partners can use.</h1>
       <div class="rule" aria-hidden="true"></div>
       <ol class="steps">
         {steps.map(([title, copy], index) => (
           <li>
             <span class="step-no" aria-hidden="true">{index + 1}</span>
             <div class="prose">
-              <h2>{title}</h2>
-              <p>{copy}</p>
+              <h2 data-cms={`step-${index}-title`} data-cms-page="how-it-works" data-cms-label={`Step ${index + 1} heading`}>{title}</h2>
+              <p data-cms={`step-${index}-text`} data-cms-page="how-it-works" data-cms-label={`Step ${index + 1} text`}>{copy}</p>
             </div>
           </li>
         ))}
@@ -25,8 +25,8 @@ const meta = routes[2];
   </section>
   <section class="section section-stone">
     <div class="wrap">
-      <h2>Start a conversation</h2>
-      <p class="prose">An inquiry does not confirm acceptance, pickup, eligibility, stock, or fulfillment.</p>
+      <h2 data-cms="conversation-title" data-cms-page="how-it-works" data-cms-label="Conversation heading">Start a conversation</h2>
+      <p class="prose" data-cms="conversation-text" data-cms-page="how-it-works" data-cms-label="Conversation text">An inquiry does not confirm acceptance, pickup, eligibility, stock, or fulfillment.</p>
       <p>
         <a class="btn btn-teal" href="/give-supplies/#offer">Offer medical supplies</a>
       </p>

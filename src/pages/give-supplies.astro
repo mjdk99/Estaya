@@ -7,27 +7,27 @@ const meta = routes[3];
 const form = forms.supply_offer;
 ---
 
-<Base title={meta.title} description={meta.description}>
+<Base title={meta.title} description={meta.description} pageId="give-supplies">
   <section class="section intro">
     <div class="wrap prose">
-      <h1>Donate Medical Supplies.</h1>
+      <h1 data-cms="give-title" data-cms-page="give-supplies" data-cms-label="Page heading">Donate Medical Supplies.</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p>If your hospital, clinic, manufacturing facility or distribution operation has surplus medical supplies or equipment, tell us what you have. Estaya will review the offer and follow up about fit and logistics.</p>
-      <h2>What to share</h2>
-      <p>Tell us the type of products, approximate quantities, condition and where they are located. For equipment, share the manufacturer and model if known. For supplies, share expiration information when available.</p>
+      <p data-cms="give-intro" data-cms-page="give-supplies" data-cms-label="Intro">If your hospital, clinic, manufacturing facility or distribution operation has surplus medical supplies or equipment, tell us what you have. Estaya will review the offer and follow up about fit and logistics.</p>
+      <h2 data-cms="share-title" data-cms-page="give-supplies" data-cms-label="What to share heading">What to share</h2>
+      <p data-cms="share-text" data-cms-page="give-supplies" data-cms-label="What to share">Tell us the type of products, approximate quantities, condition and where they are located. For equipment, share the manufacturer and model if known. For supplies, share expiration information when available.</p>
     </div>
   </section>
   <section class="section section-stone">
     <div class="wrap">
-      <h2>Questions</h2>
+      <h2 data-cms="questions-title" data-cms-page="give-supplies" data-cms-label="Questions heading">Questions</h2>
       <div class="faq">
         <div>
-          <h3>What can I offer?</h3>
-          <p>Contact us about surplus medical supplies or equipment. Acceptance depends on the items, their condition and whether Estaya has an appropriate way to use them. Estaya excludes pharmaceuticals.</p>
+          <h3 data-cms="faq-offer-title" data-cms-page="give-supplies" data-cms-label="What to offer question">What can I offer?</h3>
+          <p data-cms="faq-offer-text" data-cms-page="give-supplies" data-cms-label="What to offer answer">Contact us about surplus medical supplies or equipment. Acceptance depends on the items, their condition and whether Estaya has an appropriate way to use them. Estaya excludes pharmaceuticals.</p>
         </div>
         <div>
-          <h3>Can I schedule a pickup or drop-off?</h3>
-          <p>Start with an inquiry. Estaya will confirm the handoff and discuss freight or pickup when it can accept an offer.</p>
+          <h3 data-cms="faq-pickup-title" data-cms-page="give-supplies" data-cms-label="Pickup question">Can I schedule a pickup or drop-off?</h3>
+          <p data-cms="faq-pickup-text" data-cms-page="give-supplies" data-cms-label="Pickup answer">Start with an inquiry. Estaya will confirm the handoff and discuss freight or pickup when it can accept an offer.</p>
         </div>
       </div>
     </div>
@@ -40,5 +40,10 @@ const form = forms.supply_offer;
     success={form.success}
     fields={form.fields}
     unavailable="Estaya is not receiving supply offers through this form yet."
+    cmsPage="give-supplies"
+    headingField="offer-heading"
+    headingLabel="Offer heading"
+    unavailableField="offer-notice"
+    unavailableLabel="Closed form notice"
   />
 </Base>

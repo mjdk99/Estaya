@@ -1,6 +1,61 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Project owner from `firebase login:list` (Logged in as mjdk98@gmail.com).
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "mjdk98@gmail.com";
+    }
+
+    function knownPage(pageId) {
+      return pageId in [
+        "home",
+        "about",
+        "how-it-works",
+        "give-supplies",
+        "for-nonprofits",
+        "support",
+        "contact",
+        "privacy",
+        "site"
+      ];
+    }
+
+    function validImageUrl(src) {
+      return src.matches('^https://firebasestorage\\.googleapis\\.com/v0/b/estaya\\.firebasestorage\\.app/o/page-images%2F[A-Za-z0-9%._-]+\\?alt=media&token=[A-Za-z0-9_-]+$')
+        || src.matches('^http://127\\.0\\.0\\.1:9199/v0/b/estaya\\.firebasestorage\\.app/o/page-images%2F[A-Za-z0-9%._-]+\\?alt=media(&token=[A-Za-z0-9_-]+)?$')
+        || src.matches('^http://localhost:9199/v0/b/estaya\\.firebasestorage\\.app/o/page-images%2F[A-Za-z0-9%._-]+\\?alt=media(&token=[A-Za-z0-9_-]+)?$');
+    }
+
+    function validText(pageId, fieldId) {
+      return knownPage(pageId)
+        && fieldId.matches('^[a-z0-9-]{1,64}$')
+        && request.resource.data.keys().hasOnly(["kind", "text", "updatedAt"])
+        && request.resource.data.kind == "text"
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 4000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validImage(pageId, fieldId) {
+      return knownPage(pageId)
+        && fieldId.matches('^[a-z0-9-]{1,64}$')
+        && request.resource.data.keys().hasOnly(["kind", "src", "alt", "updatedAt"])
+        && request.resource.data.kind == "image"
+        && request.resource.data.src is string
+        && (request.resource.data.src == "" || validImageUrl(request.resource.data.src))
+        && request.resource.data.alt is string
+        && request.resource.data.alt.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /pages/{pageId}/fields/{fieldId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && (validText(pageId, fieldId) || validImage(pageId, fieldId));
+      allow delete: if isAdmin() && knownPage(pageId) && fieldId.matches('^[a-z0-9-]{1,64}$');
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
