@@ -483,3 +483,12 @@ select[aria-invalid="true"] { border-color: var(--color-error); }
     transition: none !important;
   }
 }
+
+.cards + h2, .prose + h2 { margin-top: 2.5rem; }
+
+main > section[hidden] { display: none; }
+#layout-editor { margin: 2rem 0; }
+.section-row { padding: 1rem; margin: .6rem 0; background: #eff5f4; border-radius: .5rem; }
+.section-row strong, .section-row label { display: block; margin: .5rem 0; }
+#layout-editor button, #extra-pages button { background: white; color: #083940; border: 1px solid #487575; padding: .6rem .85rem; border-radius: .4rem; margin: .25rem; cursor: pointer; }
+#layout-editor button:disabled { opacity: .5; cursor: default; }

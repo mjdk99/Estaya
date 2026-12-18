@@ -10,24 +10,34 @@ const form = forms.supply_offer;
 <Base title={meta.title} description={meta.description} pageId="give-supplies">
   <section class="section intro">
     <div class="wrap prose">
-      <h1 data-cms="give-title" data-cms-page="give-supplies" data-cms-label="Page heading">Donate Medical Supplies.</h1>
+      <h1 data-cms="give-title" data-cms-page="give-supplies" data-cms-label="Page heading">Offer surplus medical supplies</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p data-cms="give-intro" data-cms-page="give-supplies" data-cms-label="Intro">If your hospital, clinic, manufacturing facility or distribution operation has surplus medical supplies or equipment, tell us what you have. Estaya will review the offer and follow up about fit and logistics.</p>
+      <p data-cms="give-intro" data-cms-page="give-supplies" data-cms-label="Intro">Hospitals, clinics, manufacturers and distributors can tell us about supplies and equipment they no longer need. We’ll review your offer and discuss whether we can accept it.</p>
       <h2 data-cms="share-title" data-cms-page="give-supplies" data-cms-label="What to share heading">What to share</h2>
       <p data-cms="share-text" data-cms-page="give-supplies" data-cms-label="What to share">Tell us the type of products, approximate quantities, condition and where they are located. For equipment, share the manufacturer and model if known. For supplies, share expiration information when available.</p>
     </div>
   </section>
   <section class="section section-stone">
     <div class="wrap">
+      <h2>Before you pack a shipment</h2>
+      <div class="cards">
+        <article class="card"><h3>Supplies</h3><p>List sizes, quantities, expiration dates and packaging condition. Flag damaged packaging. Leave out medications and opened sterile packages.</p></article>
+        <article class="card"><h3>Equipment</h3><p>Include the model, working condition, accessories and any known maintenance needs. Tell us about power requirements or missing parts.</p></article>
+        <article class="card"><h3>Transport</h3><p>Share the pickup location, timing, number of boxes or pallets and any handling requirements. Wait for an agreed handoff before sending anything.</p></article>
+      </div>
       <h2 data-cms="questions-title" data-cms-page="give-supplies" data-cms-label="Questions heading">Questions</h2>
       <div class="faq">
         <div>
+          <h3 data-cms="use-title" data-cms-page="give-supplies" data-cms-label="Donation use heading">What happens to my donation?</h3>
+          <p data-cms="use-text" data-cms-page="give-supplies" data-cms-label="Donation use">We’ll prioritize requests from qualified nonprofit partners. We may sell some items to help pay for storage, processing and shipping. Please tell us about any restrictions when you make your offer.</p>
+        </div>
+        <div>
           <h3 data-cms="faq-offer-title" data-cms-page="give-supplies" data-cms-label="What to offer question">What can I offer?</h3>
-          <p data-cms="faq-offer-text" data-cms-page="give-supplies" data-cms-label="What to offer answer">Contact us about surplus medical supplies or equipment. Acceptance depends on the items, their condition and whether Estaya has an appropriate way to use them. Estaya excludes pharmaceuticals.</p>
+          <p data-cms="faq-offer-text" data-cms-page="give-supplies" data-cms-label="What to offer answer">We consider surplus medical supplies and equipment from healthcare organizations. We exclude pharmaceuticals and won’t distribute sterile products whose packaging has been opened.</p>
         </div>
         <div>
           <h3 data-cms="faq-pickup-title" data-cms-page="give-supplies" data-cms-label="Pickup question">Can I schedule a pickup or drop-off?</h3>
-          <p data-cms="faq-pickup-text" data-cms-page="give-supplies" data-cms-label="Pickup answer">Start with an inquiry. Estaya will confirm the handoff and discuss freight or pickup when it can accept an offer.</p>
+          <p data-cms="faq-pickup-text" data-cms-page="give-supplies" data-cms-label="Pickup answer">Please wait for confirmation before shipping or dropping off supplies. If we can accept your offer, we’ll arrange the handoff with you.</p>
         </div>
       </div>
     </div>
@@ -39,7 +49,7 @@ const form = forms.supply_offer;
     button={form.button}
     success={form.success}
     fields={form.fields}
-    unavailable="Estaya is not receiving supply offers through this form yet."
+    unavailable="Email your offer to the address below. Include product details, location and any restrictions. Please omit patient information."
     cmsPage="give-supplies"
     headingField="offer-heading"
     headingLabel="Offer heading"

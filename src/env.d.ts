@@ -16,9 +16,6 @@ interface ImportMetaEnv {
   readonly PUBLIC_INTAKE_PARTNER_INQUIRY?: string;
   readonly PUBLIC_INTAKE_CONTACT?: string;
   readonly PUBLIC_CONTACT_EMAIL?: string;
-  readonly PUBLIC_DONATE_ENABLED?: string;
-  readonly PUBLIC_DONATE_URL?: string;
-  readonly PUBLIC_DONATE_WORDING?: string;
 }
 
 interface ImportMeta {

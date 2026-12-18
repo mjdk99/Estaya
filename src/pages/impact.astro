@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import { directors, reports, stories, periods } from "../config/publications";
+import { routes } from "../config/site";
+const meta = routes[8];
+---
+<Base pageId="impact" title={meta.title} description={meta.description}>
+  <section class="section intro">
+    <div class="wrap prose">
+      <h1 data-cms-page="impact" data-cms="impact-0" data-cms-label="Impact and accountability">Impact and accountability</h1>
+      <div class="rule"></div>
+      <p data-cms-page="impact" data-cms="impact-1" data-cms-label="Did a partner receive the supplies">Did a partner receive the supplies they asked for? That question guides how we’ll measure our work. We’ll track donations separately from shipments and ask partners which items they could use.</p>
+      <a class="text-link" href="#governance">Leadership and reports</a>
+    </div>
+  </section>
+  <section class="section section-stone">
+    <div class="wrap">
+      <h2 data-cms-page="impact" data-cms="impact-2" data-cms-label="What we’re tracking">What we’re tracking</h2>
+      {!periods.length && <>
+        <p class="prose" data-cms-page="impact" data-cms="impact-3" data-cms-label="Estaya is preparing for its first ">Estaya is preparing for its first shipments. We’ll publish results here after we verify them.</p>
+        <div class="cards">
+          <article class="card"><h3 data-cms-page="impact" data-cms="impact-4" data-cms-label="Recovery">Recovery</h3><p data-cms-page="impact" data-cms="impact-5" data-cms-label="What did donors send, and which su">What did donors send, and which supplies passed inspection?</p></article>
+          <article class="card"><h3 data-cms-page="impact" data-cms="impact-6" data-cms-label="Fulfillment">Fulfillment</h3><p data-cms-page="impact" data-cms="impact-7" data-cms-label="How many requested units reached p">How many requested units reached partners, and what did we still need to find?</p></article>
+          <article class="card"><h3 data-cms-page="impact" data-cms="impact-8" data-cms-label="Usefulness">Usefulness</h3><p data-cms-page="impact" data-cms="impact-9" data-cms-label="Could local providers use the item">Could local providers use the items, sizes and quantities they received?</p></article>
+        </div>
+      </>}
+      {periods.map(p => <article>
+        <h3>{p.period}</h3>
+        <div class="cards">{Object.entries({
+          "Donations received": p.donations, "Units requested": p.requestedUnits,
+          "Requested units supplied": p.fulfilledUnits, "Units shipped": p.shippedUnits,
+          "Nonprofit partners served": p.partners,
+          "Requests filled by unit": p.requestedUnits ? Math.round(100*p.fulfilledUnits/p.requestedUnits)+"%" : "No requests"
+        }).map(([label,value]) => <div class="card"><strong>{value.toLocaleString("en-US")}</strong>{label}</div>)}</div>
+        <p class="prose">{p.methodology}</p>
+      </article>)}
+    </div>
+  </section>
+  {stories.length > 0 && <section class="section"><div class="wrap prose">
+    <h2 data-cms-page="impact" data-cms="impact-10" data-cms-label="In our partners’ words">In our partners’ words</h2>
+    {stories.map(s => <article><h3>{s.title}</h3><p>{s.story}</p><blockquote>“{s.quote}”</blockquote><p>{s.attribution}</p></article>)}
+  </div></section>}
+  <section class="section" id="governance">
+    <div class="wrap prose">
+      <h2 data-cms-page="impact" data-cms="impact-11" data-cms-label="Leadership and oversight">Leadership and oversight</h2>
+      <p data-cms-page="impact" data-cms="impact-12" data-cms-label="Max Konold, founder and executive ">Max Konold, founder and executive director, leads Estaya’s launch in Minnesota.</p>
+      {directors.length ? <><h3 data-cms-page="impact" data-cms="impact-13" data-cms-label="Board of directors">Board of directors</h3><ul>{directors.map(d => <li>{d.name} · {d.role}</li>)}</ul></> :
+        <p data-cms-page="impact" data-cms="impact-14" data-cms-label="Estaya’s planned board will guide ">Estaya’s planned board will guide the organization and evaluate the executive director. We’ll list directors here once appointments are confirmed.</p>}
+      <h2 data-cms-page="impact" data-cms="impact-15" data-cms-label="Reports and policies">Reports and policies</h2>
+      {reports.length ? <ul>{reports.map(r => <li><a href={r.url}>{r.title}</a></li>)}</ul> :
+        <p data-cms-page="impact" data-cms="impact-16" data-cms-label="We’ll publish program updates and ">We’ll publish program updates and impact reports here as they become available.</p>}
+      <p><a class="text-link" href="/contact/">Ask about our work or raise a concern</a></p>
+    </div>
+  </section>
+</Base>

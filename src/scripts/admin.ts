@@ -1,3 +1,5 @@
+import { editor } from "./section-editor";
+import type { Section } from "./sections";
 import { collection, doc, getDocs, serverTimestamp, writeBatch } from "firebase/firestore";
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { getDownloadURL, ref as storageRef, uploadBytes } from "firebase/storage";
@@ -52,6 +54,8 @@ let active: ContentPageId = "home";
 let dirty = false;
 let loading = false;
 let opened = false;
+let layoutChanges: (() => Section[] | null) | undefined;
+const layoutRoot = document.querySelector<HTMLElement>("#layout-editor")!;
 
 function setStatus(message: string, error = false): void {
   if (!status) return;
@@ -68,7 +72,12 @@ function allowed(user: User): boolean {
   return user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified;
 }
 
+const extraPages = new Map<ContentPageId,string>();
+function extraPage(id:ContentPageId) {
+  return {id,label:extraPages.get(id) || id.slice(6),path:"/page/?p="+id.slice(6)};
+}
 function pageById(id: ContentPageId) {
+  if (id.startsWith("extra-")) return extraPage(id);
   return CONTENT_PAGES.find((page) => page.id === id) ?? CONTENT_PAGES[0];
 }
 
@@ -230,7 +239,10 @@ function renderFields(drafts: Draft[]): void {
 
 async function loadPage(pageId: ContentPageId): Promise<void> {
   if (!fieldsRoot || !viewLink || !publish) return;
+  if (loading || form?.hasAttribute("aria-busy")) return;
   if (dirty && !window.confirm("Leave this page without publishing?")) return;
+  layoutChanges = undefined;
+  layoutRoot.replaceChildren();
   active = pageId;
   loading = true;
   publish.disabled = true;
@@ -245,7 +257,9 @@ async function loadPage(pageId: ContentPageId): Promise<void> {
   try {
     const response = await fetch(page.path, { cache: "no-store" });
     if (!response.ok) throw new Error("load");
-    const drafts = fieldsFromHtml(await response.text(), pageId);
+    const source = await response.text();
+    const html = pageId.startsWith("extra-") ? source.replaceAll('data-cms-page="extra"', 'data-cms-page="'+pageId+'"') : source;
+    const drafts = fieldsFromHtml(html, pageId);
     const db = firestore();
     if (!db) throw new Error("config");
     const snap = await getDocs(collection(db, "pages", pageId, "fields"));
@@ -254,6 +268,10 @@ async function loadPage(pageId: ContentPageId): Promise<void> {
       snap.docs.map((item) => ({ id: item.id, data: item.data() })),
     );
     renderFields(drafts);
+    if (pageId !== "site") {
+      const saved = snap.docs.find(item => item.id === "section-layout")?.data().sections;
+      layoutChanges = editor(layoutRoot,html,Array.isArray(saved)?saved:[],()=>{dirty=true;});
+    }
     setStatus(drafts.length ? "" : "This page has no editable text or pictures.");
   } catch (error) {
     const code = errorCode(error);
@@ -283,7 +301,7 @@ async function uploadImage(pageId: ContentPageId, fieldId: string, file: File): 
 
 async function publishPage(event: Event): Promise<void> {
   event.preventDefault();
-  if (loading || !fieldsRoot || !publish) return;
+  if (form?.hasAttribute("aria-busy") || loading || !fieldsRoot || !publish) return;
   const db = firestore();
   if (!db) {
     setStatus("Editing is not configured in this build.", true);
@@ -336,6 +354,8 @@ async function publishPage(event: Event): Promise<void> {
       writes.push({ id, kind: "set", body: { kind: "image", src, alt } });
     }
 
+    const sections = layoutChanges?.();
+    if (sections) writes.push({id:"section-layout",kind:"set",body:{kind:"layout",sections}});
     if (!writes.length) {
       setStatus("Nothing new to publish.");
       dirty = false;
@@ -352,12 +372,22 @@ async function publishPage(event: Event): Promise<void> {
     }
 
     const batch = writeBatch(db);
+    const extraTitle = fieldsRoot.querySelector<HTMLTextAreaElement>("#field-page-title")?.value.trim();
+    if (active.startsWith("extra-")) {
+      if (!extraTitle || extraTitle.length > 100) throw Error("Enter a page title of up to 100 characters.");
+      batch.set(doc(db,"pages","site","fields",active),{kind:"text",text:extraTitle,updatedAt:serverTimestamp()});
+    }
     for (const write of writes) {
       const ref = doc(db, "pages", active, "fields", write.id);
       if (write.kind === "delete") batch.delete(ref);
       else batch.set(ref, { ...write.body, updatedAt: serverTimestamp() });
     }
     await batch.commit();
+    if (active.startsWith("extra-") && extraTitle) {
+      extraPages.set(active,extraTitle);
+      renderPages();
+    }
+    form?.removeAttribute("aria-busy");
     dirty = false;
     setStatus("Published. Reload the live page to see it.");
     await loadPage(active);
@@ -378,7 +408,7 @@ async function publishPage(event: Event): Promise<void> {
 function renderPages(): void {
   if (!pageNav) return;
   pageNav.replaceChildren();
-  for (const page of CONTENT_PAGES) {
+  for (const page of [...CONTENT_PAGES,...Array.from(extraPages.keys(),extraPage)]) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.page = page.id;
@@ -389,6 +419,18 @@ function renderPages(): void {
     });
     pageNav.append(button);
   }
+  const create = document.createElement("button");
+  create.type = "button";
+  create.textContent = "+ New page";
+  create.onclick = () => {
+    const slug = prompt("Choose a short page address such as volunteer or news. Publishing will add it to the footer.")?.trim().toLowerCase();
+    if (!slug) return;
+    if (!/^[a-z0-9-]{1,48}$/.test(slug)) return alert("Use up to 48 letters, numbers or hyphens.");
+    const id: ContentPageId = `extra-${slug}`;
+    if (extraPages.has(id)) return alert("That page already exists. Select it to edit.");
+    void loadPage(id);
+  };
+  pageNav.append(create);
 }
 
 function signOutButton(): HTMLButtonElement {
@@ -461,6 +503,13 @@ function showSignedIn(user: User): void {
   if (opened) return;
   opened = true;
   renderPages();
+  const db = firestore();
+  if (db) void getDocs(collection(db,"pages","site","fields")).then(snapshot=>{
+    for (const item of snapshot.docs) {
+      if (/^extra-[a-z0-9-]{1,48}$/.test(item.id)) extraPages.set(item.id as ContentPageId,item.data().text);
+    }
+    renderPages();
+  }).catch(()=>setStatus("Could not list custom pages.",true));
   void loadPage(active);
 }
 

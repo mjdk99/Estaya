@@ -1,5 +1,9 @@
 # Estaya
 
+## Project scope
+
+Estaya.ngo explains Estaya’s mission, programs and progress to the public. It helps donors, nonprofits and other visitors contact Estaya. The private editor manages website content. The ERP and warehouse management system belong in a separate project with their own code, data access and deployment.
+
 Public website for Estaya, the Minnesota nonprofit described in `Estaya_Website_Cursor_Brief.md`. The site explains a medical supply recovery program that is still being built, and it can take supply, partner, and contact inquiries once those paths are turned on.
 
 This is not the German real-estate company that also uses the name Estaya. Copy follows the November 2026 website brief.
@@ -75,17 +79,17 @@ Still required before publication:
 3. Web app config for project `estaya` is in gitignored `.env.production` (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`). It is not hardcoded in source. `.env.example` lists the variable names only.
 4. App Check site key was not provided. `PUBLIC_FIREBASE_APPCHECK_SITE_KEY` is unset. Production still enforces App Check on `submitInquiry` once deployed, and the site will not show intake forms until a site key is set. Do not ship an App Check debug token.
 5. Secret Manager: `firebase functions:secrets:set RATE_LIMIT_SECRET`. The emulator uses `functions/.secret.local`, which is gitignored. Optional tuning: `EMAIL_RATE_LIMIT` (default 5/hour), `NETWORK_RATE_LIMIT` (default 30/hour), and the matching window variables.
-6. Turn on intake only after a person owns the queue. Set `INTAKE_SUPPLY_OFFER`, `INTAKE_PARTNER_INQUIRY`, and `INTAKE_CONTACT` to `true` on the function, and the matching `PUBLIC_INTAKE_*` values to `true` at build time. Until then the pages show a neutral closed message.
-7. Authorized domains, staff IAM for the Firebase console, and saved console filters for `inquiries` by `kind`, `status`, and `createdAt`. There is no public or staff login screen.
+6. Turn on intake only after a person owns the queue. Set `INTAKE_SUPPLY_OFFER`, `INTAKE_PARTNER_INQUIRY`, and `INTAKE_CONTACT` to `true` on the function, and the matching `PUBLIC_INTAKE_*` values to `true` at build time. Supply and contact use email when disabled. Nonprofit intake falls back to the existing Google Form.
+7. Authorized domains, staff IAM for the Firebase console, and saved console filters for `inquiries` by `kind`, `status`, and `createdAt`. Enable Google sign-in and verify the designated administrator account.
 8. Confirmed canonical URL. Set `PUBLIC_SITE_URL` and `PUBLIC_ALLOW_INDEX=true` on the production build only. Previews stay `noindex` and do not publish a sitemap.
-9. Public email, mailing address, social accounts, and any tax or registration wording. None are printed until they are confirmed. `PUBLIC_CONTACT_EMAIL` adds a mailto link and a form fallback.
-10. Financial giving stays off. Set `PUBLIC_DONATE_ENABLED=true`, an `https://` `PUBLIC_DONATE_URL`, and reviewed `PUBLIC_DONATE_WORDING` together. Card data and receipts stay with the provider.
+9. Public email, mailing address, social accounts, and any tax or registration wording. Verify both contact@estaya.ngo and max@estaya.ngo, which are already in the source. `PUBLIC_CONTACT_EMAIL` adds a mailto link and a form fallback.
+10. Online fundraising and campaign reporting are excluded from this site.
 11. Privacy review: effective date, privacy contact, retention and deletion, and a description of App Check or email if those are enabled. Marketing analytics stay off.
 12. Approved logo files (horizontal, stacked, emblem-only) and any documentary photography. Replacement points are `brandAssets` in `src/config/site.ts`. The current mark is the word ESTAYA in Playfair Display, and the favicon is a text E.
 13. Custom domain and a check that forwards reach the real inbox. Remove smoke-test inquiry documents after review.
 
-Firestore rules deny every browser read and write. The function uses the Admin SDK. Staff work in the Firebase console. Inquiry documents live at `inquiries/{submissionId}` with status `new`. Staff can move a record to `in_review`, `responded`, or `closed` and should set `updatedAt` when they do. `deleteAfter` is unset until a retention policy exists.
+## Operations
 
-## What the launch build deliberately leaves out
+See [the launch checklist](WEBSITE_REVIEW.md) for public reporting and staff workflows. The production workflow rebuilds public/ before Hosting deploy. Run npm run build locally before previewing generated assets. Run python scripts/browser-check.py after building with Playwright and Chromium installed.
 
-Commercial listings, auctions, inventory, partner accounts, ordering, CRM, volunteer scheduling, and an editorial CMS are later work. The modeled national waste figures are not published. No founder biographies or impact counts are shown, because none were supplied. The brand board image was not in the workspace, so `docs/estaya-brand-reference.png` is not included. The hero is a generated landscape, not an Estaya photograph, and there are no photos of supplies or people.
+The current hero is a generated landscape. Replace it with approved documentary photography when available.

@@ -1,50 +1,35 @@
 ---
 import Base from "../layouts/Base.astro";
-import { donateOffer } from "../config/features";
 import { routes } from "../config/site";
 
 const meta = routes[5];
-const donate = donateOffer();
 const options = [
-  "Introduce us to a healthcare organization",
-  "Connect us with a nonprofit partner",
-  "Ask about supporting Estaya",
+  { title: "Introduce us to a healthcare organization", action: "Discuss a supply donation", href: "/give-supplies/" },
+  { title: "Connect us with a nonprofit partner", action: "Share a nonprofit’s needs", href: "/for-nonprofits/" },
+  { title: "Discuss commercial purchases", action: "Ask about buying surplus", href: "/contact/?topic=purchasing" },
 ];
 ---
 
 <Base title={meta.title} description={meta.description} pageId="support">
   <section class="section intro">
     <div class="wrap prose">
-      <h1 data-cms="support-title" data-cms-page="support" data-cms-label="Page heading">Help Estaya get started.</h1>
+      <h1 data-cms="support-title" data-cms-page="support" data-cms-label="Page heading">Help launch Estaya’s recovery center</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p data-cms="support-intro" data-cms-page="support" data-cms-label="Intro">Help build the work that makes recovered medical products useful again. Estaya is setting up the systems and partnerships needed to collect, assess and distribute medical supplies.</p>
+      <p data-cms="support-intro" data-cms-page="support" data-cms-label="Intro">Our first warehouse in the Twin Cities area will need space to receive donations, equipment to move them and a way to track each item from arrival to shipment. Here’s how you can help us get ready.</p>
     </div>
   </section>
   <section class="section section-stone">
     <div class="wrap">
       <h2 data-cms="ways-title" data-cms-page="support" data-cms-label="Ways to help heading">Ways to help</h2>
       <div class="options">
-        {options.map((label, index) => (
+        {options.map(({ title, action, href }, index) => (
           <article class="option">
-            <h3 data-cms={`help-${index}`} data-cms-page="support" data-cms-label={`Way to help ${index + 1}`}>{label}</h3>
-            <a class="text-link" data-cms={`help-${index}`} data-cms-page="support" href="/contact/?topic=support">{label}</a>
+            <h3 data-cms={`help-${index}`} data-cms-page="support" data-cms-label={`Way to help ${index + 1}`}>{title}</h3>
+            <a class="text-link" href={href}>{action}</a>
           </article>
         ))}
       </div>
-      <p class="prose follow"><span data-cms="help-follow" data-cms-page="support" data-cms-label="Supplies note">If you have surplus medical products to offer, start on </span><a href="/give-supplies/">Give Supplies</a>.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap prose">
-      <h2 data-cms="money-title" data-cms-page="support" data-cms-label="Financial support heading">Financial support</h2>
-      {donate ? (
-        <p>
-          {donate.wording}{" "}
-          <a href={donate.href} rel="noopener noreferrer">Donate</a>
-        </p>
-      ) : (
-        <p data-cms="money-text" data-cms-page="support" data-cms-label="Financial support text">Financial contributions are not available through this website yet.</p>
-      )}
+      <p class="prose follow"><span data-cms="help-follow" data-cms-page="support" data-cms-label="Supplies note">Have another idea? </span><a href="/contact/?topic=support">Contact Estaya</a>.</p>
     </div>
   </section>
 </Base>

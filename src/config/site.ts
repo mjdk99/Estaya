@@ -6,9 +6,9 @@ export const site = {
   vision:
     "A world where valuable medical resources never go to waste while people and organizations still need them.",
   description:
-    "Estaya is building a way to recover surplus medical supplies and equipment and connect them with organizations that can use them.",
+    "Estaya is a Minnesota nonprofit developing a medical supply recovery center for nonprofit partners serving under-resourced communities.",
   heroCopy:
-    "Estaya is building a way to recover surplus medical supplies and equipment and get them to nonprofit partners that can put them to use.",
+    "Estaya is building a medical supply recovery center in Minnesota where qualified nonprofits will be able to request surplus supplies and equipment at no product cost.",
 } as const;
 
 export const routes = [
@@ -17,7 +17,7 @@ export const routes = [
   {
     path: "/how-it-works/",
     title: "How Medical Supply Recovery Works | Estaya",
-    description: "How Estaya plans to recover, assess, match, and fund a supply of medical products for nonprofit partners.",
+    description: "Learn how Estaya plans to inspect donated medical supplies and match them with nonprofit requests.",
   },
   {
     path: "/give-supplies/",
@@ -44,6 +44,7 @@ export const routes = [
     title: "Privacy | Estaya",
     description: "How Estaya handles information submitted through this website.",
   },
+  { path: "/impact/", title: "Impact and Accountability | Estaya", description: "How Estaya measures medical supply recovery, nonprofit requests and shipments. Find leadership information, policies and reports." },
 ] as const;
 
 export const primaryNav = [
@@ -56,12 +57,13 @@ export const primaryNav = [
 
 export const footerNav = [
   ...primaryNav,
+  { href: "/impact/", label: "Impact and accountability" },
   { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy" },
 ] as const;
 
 export const values = [
-  ["Stewardship", "We take care of the supplies, funds and information entrusted to us."],
+  ["Stewardship", "We take care of the supplies and information entrusted to us."],
   ["Partnership", "We work with organizations that know their communities and listen to what they need."],
   ["Resourcefulness", "We find practical ways to put useful supplies and equipment back to work."],
   ["Impact", "We measure our work by whether useful products reach organizations that can put them to use."],
@@ -73,14 +75,14 @@ export const values = [
 export const needParagraphs = [
   "U.S. healthcare organizations discard medical supplies and equipment that may still be useful. At the same time, healthcare providers in under-resourced communities can struggle to get basic products they need. The nonprofits serving them already know their communities and work with local healthcare providers. Sourcing, sorting and shipping products from multiple donors can take substantial time, money and space.",
   "Even established recovery operations can struggle to match available inventory with what partners need. A large shipment can leave a partner without the requested products and create extra work sorting, storing or disposing of items it cannot use. Equipment also brings practical questions about condition, compatibility, maintenance and shipping.",
-  "Estaya’s approach is to collect and assess surplus in one place, match products to requests from qualified nonprofit partners and sell suitable donated inventory to help fund the work. Qualified nonprofits are intended to receive products at no product cost.",
+  "Estaya’s approach is to collect and assess surplus in one place and match products to requests from qualified nonprofit partners. Qualified nonprofits are intended to receive products at no product cost.",
 ] as const;
 
 export const steps = [
   ["Recover.", "We plan to work with hospitals, clinics, manufacturers and distributors to identify medical products they would otherwise discard and coordinate how those products reach Estaya."],
-  ["Assess.", "We will sort and assess supplies and equipment, track their source, and review condition and suitability for available uses."],
-  ["Match.", "We will use requests from qualified nonprofit partners to identify products they can receive and use. Availability and shipping arrangements are confirmed during coordination."],
-  ["Sustain.", "Sales of suitable donated products will help fund collection, sorting, storage and distribution so Estaya can make medical products available to qualified nonprofits at no product cost."],
+  ["Assess.", "We’ll record where each donation came from, inspect packaging and condition, and sort items by how they can be used."],
+  ["Match.", "Qualified nonprofits will request specific items and quantities. We’ll confirm what’s available and agree on who pays for shipping before a partner accepts a shipment."],
+  ["Sustain.", "We plan to sell some donated items to commercial buyers. We’ll review any restrictions donors share before accepting their items."],
 ] as const;
 
 /**

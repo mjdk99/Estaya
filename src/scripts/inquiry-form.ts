@@ -174,17 +174,10 @@ async function getCallable(): Promise<(data: Record<string, unknown>) => Promise
 }
 
 async function loadCallable(): Promise<(data: Record<string, unknown>) => Promise<unknown>> {
-  const { initializeApp } = await import("firebase/app");
+  const { firebaseApp } = await import("./firebase-core");
   const { connectFunctionsEmulator, getFunctions, httpsCallable } = await import("firebase/functions");
-  const storageBucket = import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET;
-  const app = initializeApp({
-    apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
-    authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID,
-    ...(storageBucket ? { storageBucket } : {}),
-    appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
-    messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  });
+  const app = firebaseApp();
+  if (!app) throw new Error("Intake is not configured");
   if (import.meta.env.PUBLIC_USE_FIREBASE_EMULATOR !== "true" && import.meta.env.PUBLIC_FIREBASE_APPCHECK_SITE_KEY) {
     const { initializeAppCheck, ReCaptchaV3Provider } = await import("firebase/app-check");
     initializeAppCheck(app, {

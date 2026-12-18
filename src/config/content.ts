@@ -14,10 +14,11 @@ export const CONTENT_PAGES = [
   { id: "support", path: "/support/", label: "Support Estaya" },
   { id: "contact", path: "/contact/", label: "Contact" },
   { id: "privacy", path: "/privacy/", label: "Privacy" },
+  { id: "impact", path: "/impact/", label: "Impact" },
   { id: "site", path: "/", label: "Footer" },
 ] as const;
 
-export type ContentPageId = (typeof CONTENT_PAGES)[number]["id"];
+export type ContentPageId = (typeof CONTENT_PAGES)[number]["id"] | `extra-${string}`;
 
 const FIELD_ID = /^[a-z0-9-]{1,64}$/;
 

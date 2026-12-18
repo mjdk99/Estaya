@@ -26,7 +26,24 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          npm --prefix functions ci
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Verify site and intake
+        run: |
+          npm run typecheck
+          npm test
+          npm run test:emulator
+          npm run build
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python scripts/browser-check.py
 
       - name: Authenticate to Google Cloud
         id: auth
@@ -45,3 +62,10 @@ jobs:
           PUBLIC_FIREBASE_APP_ID: ${{ secrets.PUBLIC_FIREBASE_APP_ID }}
           PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
           PUBLIC_FIREBASE_FUNCTIONS_REGION: ${{ secrets.PUBLIC_FIREBASE_FUNCTIONS_REGION }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+          PUBLIC_ALLOW_INDEX: ${{ vars.PUBLIC_ALLOW_INDEX }}
+          PUBLIC_FIREBASE_APPCHECK_SITE_KEY: ${{ vars.PUBLIC_FIREBASE_APPCHECK_SITE_KEY }}
+          PUBLIC_INTAKE_SUPPLY_OFFER: ${{ vars.PUBLIC_INTAKE_SUPPLY_OFFER }}
+          PUBLIC_INTAKE_PARTNER_INQUIRY: ${{ vars.PUBLIC_INTAKE_PARTNER_INQUIRY }}
+          PUBLIC_INTAKE_CONTACT: ${{ vars.PUBLIC_INTAKE_CONTACT }}
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}

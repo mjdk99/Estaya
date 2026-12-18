@@ -22,7 +22,7 @@ export function indexingEnabled(): boolean {
   return import.meta.env.PUBLIC_ALLOW_INDEX === "true" && Boolean(siteUrl());
 }
 
-function firebaseConfigured(): boolean {
+export function firebaseConfigured(): boolean {
   const env = import.meta.env;
   return Boolean(
     env.PUBLIC_FIREBASE_API_KEY &&
@@ -48,12 +48,4 @@ export function contactEmail(): string | null {
   const configured = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() ?? "";
   const value = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configured) ? configured : publicContactEmail;
   return value;
-}
-
-export function donateOffer(): { href: string; wording: string } | null {
-  if (import.meta.env.PUBLIC_DONATE_ENABLED !== "true") return null;
-  const href = import.meta.env.PUBLIC_DONATE_URL?.trim() ?? "";
-  const wording = import.meta.env.PUBLIC_DONATE_WORDING?.trim() ?? "";
-  if (!wording || !href.startsWith("https://")) return null;
-  return { href, wording };
 }

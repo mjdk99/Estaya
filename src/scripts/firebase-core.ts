@@ -1,20 +1,11 @@
+import { firebaseConfigured } from "../config/features";
+export { firebaseConfigured };
 import { initializeApp, type FirebaseApp } from "firebase/app";
 import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore";
 
 let app: FirebaseApp | null = null;
 let database: Firestore | null = null;
 let emulatorsConnected = false;
-
-export function firebaseConfigured(): boolean {
-  const env = import.meta.env;
-  return Boolean(
-    env.PUBLIC_FIREBASE_API_KEY &&
-      env.PUBLIC_FIREBASE_AUTH_DOMAIN &&
-      env.PUBLIC_FIREBASE_PROJECT_ID &&
-      env.PUBLIC_FIREBASE_APP_ID &&
-      env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  );
-}
 
 export function firebaseApp(): FirebaseApp | null {
   if (app) return app;

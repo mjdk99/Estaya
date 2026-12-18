@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { routes } from "../config/site";
+import InquiryForm from "../components/InquiryForm.astro";
+import { intakeOpen } from "../config/features";
+import { forms, routes } from "../config/site";
 
 const meta = routes[4];
 const partnerFormUrl =
@@ -10,17 +12,25 @@ const partnerFormUrl =
 <Base title={meta.title} description={meta.description} pageId="for-nonprofits">
   <section class="section intro">
     <div class="wrap prose">
-      <h1 data-cms="partner-title" data-cms-page="for-nonprofits" data-cms-label="Page heading">Tell us what medical supplies your organization needs.</h1>
+      <h1 data-cms="partner-title" data-cms-page="for-nonprofits" data-cms-label="Page heading">Request supplies for your nonprofit</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p data-cms="partner-intro" data-cms-page="for-nonprofits" data-cms-label="Intro">Estaya is developing a program for nonprofit organizations that source supplies and equipment for healthcare and humanitarian work. Tell us what your organization needs and where it will be used so we can understand whether there’s a fit.</p>
+      <p data-cms="partner-intro" data-cms-page="for-nonprofits" data-cms-label="Intro">We’re developing a program for nonprofits working with local healthcare providers in under-resourced communities. Your team will be able to request specific supplies and equipment for healthcare or humanitarian work.</p>
       <h2 data-cms="starts-title" data-cms-page="for-nonprofits" data-cms-label="How it starts heading">How it starts</h2>
-      <p data-cms="starts-text" data-cms-page="for-nonprofits" data-cms-label="How it starts">Share your organization’s needs. Estaya will review the request and follow up about eligibility, available products and shipping as the program develops.</p>
-      <h2 data-cms="cost-title" data-cms-page="for-nonprofits" data-cms-label="Cost heading">Cost</h2>
-      <p data-cms="cost-text" data-cms-page="for-nonprofits" data-cms-label="Cost">The program is designed to provide products to qualified nonprofit partners at no product cost. Partners may initially cover shipping. Estaya will confirm any costs and arrangements during follow-up.</p>
+      <p data-cms="starts-text" data-cms-page="for-nonprofits" data-cms-label="How it starts">Tell us which items you need, the quantities and where they’ll be used. We’ll follow up about eligibility and discuss what we can provide as inventory becomes available.</p>
+      <h2 data-cms="cost-title" data-cms-page="for-nonprofits" data-cms-label="Cost heading">Who pays for shipping?</h2>
+      <p data-cms="cost-text" data-cms-page="for-nonprofits" data-cms-label="Cost">Qualified partners will receive products at no charge. Your organization may need to cover freight. We’ll agree on shipping costs before you accept a shipment.</p>
     </div>
   </section>
   <section class="section section-stone">
     <div class="wrap">
+      <h2>How to apply</h2>
+      <ol class="prose">
+        <li>Introduce your nonprofit, the communities you serve and your healthcare or humanitarian work.</li>
+        <li>List the products, sizes and quantities your team can use. Include the destination, timing and any equipment requirements.</li>
+        <li>We’ll review eligibility and let you know if we need documentation. Please wait for instructions before sending records.</li>
+        <li>Review available quantities and freight arrangements with us before accepting a shipment.</li>
+      </ol>
+      <p><a class="text-link" href="#inquire">Start an inquiry</a></p>
       <h2 data-cms="partner-questions-title" data-cms-page="for-nonprofits" data-cms-label="Questions heading">Questions</h2>
       <div class="faq">
         <div>
@@ -34,14 +44,17 @@ const partnerFormUrl =
       </div>
     </div>
   </section>
+  {intakeOpen("partner_inquiry") ?
+    <InquiryForm kind="partner_inquiry" {...forms.partner_inquiry} unavailable="Contact Estaya to discuss your needs." /> :
   <section class="section" id="inquire">
     <div class="wrap">
       <h2 data-cms="partner-form-title" data-cms-page="for-nonprofits" data-cms-label="Needs heading">Share your organization’s needs</h2>
       <div class="rule" aria-hidden="true"></div>
-      <p data-cms="partner-form-text" data-cms-page="for-nonprofits" data-cms-label="Needs text">Tell us what your organization needs and where the supplies would be used.</p>
+      <p data-cms="partner-form-text" data-cms-page="for-nonprofits" data-cms-label="Needs text">The inquiry opens in Google Forms in a new tab. Please leave out patient information, payment details and sensitive records.</p>
+      <p><a href="/privacy/">How we use your information</a></p>
       <p>
         <a class="btn btn-teal" href={partnerFormUrl} target="_blank" rel="noopener noreferrer">Tell us what you need</a>
       </p>
     </div>
-  </section>
+  </section>}
 </Base>

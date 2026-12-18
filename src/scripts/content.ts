@@ -1,3 +1,4 @@
+import { displaySections } from "./sections";
 import { collection, getDocs } from "firebase/firestore";
 import { ALT_MAX, isFieldId, isPublishedImageUrl, TEXT_MAX } from "../config/content";
 import { firestore } from "./firebase-core";
@@ -33,12 +34,34 @@ async function load(pageId: string): Promise<void> {
   try {
     const snap = await getDocs(collection(db, "pages", pageId, "fields"));
     snap.forEach((item) => apply(pageId, item.id, item.data()));
+    if (pageId === "site") {
+      for (const item of snap.docs) {
+        if (!/^extra-[a-z0-9-]{1,48}$/.test(item.id)) continue;
+        const link = document.createElement("a");
+        link.href = "/page/?p="+item.id.slice(6);
+        link.textContent = item.data().text;
+        document.querySelector(".footer-links")?.append(link);
+      }
+    }
+    if (pageId.startsWith("extra-")) {
+      const title = document.querySelector("main h1");
+      if (title && snap.empty) title.textContent = "Page unavailable";
+      if (title) document.title = title.textContent+" | Estaya";
+    }
+    const layout = snap.docs.find(item=>item.id==="section-layout")?.data().sections;
+    const main = document.querySelector("main");
+    if (main && pageId !== "site" && Array.isArray(layout)) displaySections(main,layout);
   } catch {
     // Firestore is optional. The HTML already has the current copy.
   }
 }
 
-const page = document.body.dataset.page;
+let page = document.body.dataset.page;
+if (page === "extra") {
+  const slug = new URLSearchParams(location.search).get("p") || "";
+  page = /^[a-z0-9-]{1,48}$/.test(slug) ? "extra-"+slug : "extra-missing";
+  document.querySelectorAll<HTMLElement>('[data-cms-page="extra"]').forEach(node=>node.dataset.cmsPage=page);
+}
 if (page && isFieldId(page)) {
   const jobs = [load(page)];
   if (page !== "site" && document.querySelector('[data-cms-page="site"]')) jobs.push(load("site"));
