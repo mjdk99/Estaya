@@ -42,7 +42,8 @@ jobs:
           npm run test:emulator
           npm run build
           python -m pip install playwright==1.55.0
-          python -m playwright install --with-deps chromium
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$CHROME_BIN" --version
           python scripts/browser-check.py
 
       - name: Authenticate to Google Cloud
