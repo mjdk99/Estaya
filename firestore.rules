@@ -1,11 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Project owner from `firebase login:list` (Logged in as mjdk98@gmail.com).
+    // Keep verified website editors in sync with src/config/content.ts.
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email == "mjdk98@gmail.com";
+        && request.auth.token.email in ["mjdk98@gmail.com", "max@estaya.ngo"];
     }
 
     function knownPage(pageId) {

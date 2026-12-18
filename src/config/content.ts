@@ -1,5 +1,5 @@
-/** Active Firebase CLI account and project owner. Keep the rules files in sync. */
-export const ADMIN_EMAIL = "mjdk98@gmail.com";
+/** Keep verified website editors in sync with Firestore and Storage rules. */
+export const ADMIN_EMAILS = ["mjdk98@gmail.com", "max@estaya.ngo"];
 
 export const TEXT_MAX = 4000;
 export const ALT_MAX = 300;

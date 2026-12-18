@@ -4,7 +4,7 @@ import { collection, doc, getDocs, serverTimestamp, writeBatch } from "firebase/
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { getDownloadURL, ref as storageRef, uploadBytes } from "firebase/storage";
 import {
-  ADMIN_EMAIL,
+  ADMIN_EMAILS,
   ALT_MAX,
   cleanText,
   CONTENT_PAGES,
@@ -69,7 +69,7 @@ function errorCode(error: unknown): string {
 }
 
 function allowed(user: User): boolean {
-  return user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified;
+  return user.emailVerified && ADMIN_EMAILS.includes(user.email?.toLowerCase() ?? "");
 }
 
 const extraPages = new Map<ContentPageId,string>();
@@ -489,7 +489,7 @@ function showSignedIn(user: User): void {
     app.hidden = true;
     gate.replaceChildren();
     const message = document.createElement("p");
-    message.textContent = `This Google account cannot edit the site. Sign in as ${ADMIN_EMAIL}.`;
+    message.textContent = "Sign in with a Google account authorized to edit this website.";
     gate.append(message, signOutButton());
     setStatus("");
     return;
@@ -498,7 +498,7 @@ function showSignedIn(user: User): void {
   app.hidden = false;
   userLine.replaceChildren();
   const name = document.createElement("span");
-  name.textContent = user.email ?? ADMIN_EMAIL;
+  name.textContent = user.email ?? "";
   userLine.append(name, signOutButton());
   if (opened) return;
   opened = true;
